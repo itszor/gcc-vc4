@@ -496,7 +496,7 @@
 
 (define_insn "sminsi3"
   [(set (match_operand:SI 0 "s_register_operand"          "=f,r,  r,  r,r")
-	(smin:SI (match_operand:SI 1 "s_register_operand" "%0,r,  r,  0,r")
+	(smin:SI (match_operand:SI 1 "s_register_operand" "%0,r,  r,  0,0")
 		 (match_operand:SI 2 "alu_rhs_operand"     "f,r,Is6,IsX,i")))]
   ""
   "@
@@ -511,7 +511,7 @@
 
 (define_insn "smaxsi3"
   [(set (match_operand:SI 0 "s_register_operand"          "=f,r,  r,  r,r")
-	(smax:SI (match_operand:SI 1 "s_register_operand" "%0,r,  r,  0,r")
+	(smax:SI (match_operand:SI 1 "s_register_operand" "%0,r,  r,  0,0")
 		(match_operand:SI 2 "alu_rhs_operand"      "f,r,Is6,IsX,i")))]
   ""
   "@
