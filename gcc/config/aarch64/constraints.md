@@ -1,5 +1,5 @@
 ;; Machine description for AArch64 architecture.
-;; Copyright (C) 2009-2015 Free Software Foundation, Inc.
+;; Copyright (C) 2009-2016 Free Software Foundation, Inc.
 ;; Contributed by ARM Ltd.
 ;;
 ;; This file is part of GCC.
@@ -24,9 +24,6 @@
 (define_register_constraint "Ucs" "CALLER_SAVE_REGS"
   "@internal The caller save registers.")
 
-(define_register_constraint "Uc0" "FIXED_REG0"
-  "@internal Represent X0/W0.")
-
 (define_register_constraint "w" "FP_REGS"
   "Floating point and SIMD vector registers.")
 
@@ -37,6 +34,11 @@
  "A constant that can be used with an ADD operation."
  (and (match_code "const_int")
       (match_test "aarch64_uimm12_shift (ival)")))
+
+(define_constraint "Upl"
+  "@internal A constant that matches two uses of add instructions."
+  (and (match_code "const_int")
+       (match_test "aarch64_pluslong_strict_immedate (op, VOIDmode)")))
 
 (define_constraint "J"
  "A constant that can be used with a SUB operation (once negated)."

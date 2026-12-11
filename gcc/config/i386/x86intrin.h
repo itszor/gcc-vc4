@@ -1,4 +1,4 @@
-/* Copyright (C) 2008-2015 Free Software Foundation, Inc.
+/* Copyright (C) 2008-2016 Free Software Foundation, Inc.
 
    This file is part of GCC.
 
@@ -83,8 +83,6 @@
 
 #include <clwbintrin.h>
 
-#include <pcommitintrin.h>
-
 #include <clflushoptintrin.h>
 
 #include <xsavesintrin.h>
@@ -92,6 +90,10 @@
 #include <xsavecintrin.h>
 
 #include <mwaitxintrin.h>
+
+#include <clzerointrin.h>
+
+#include <pkuintrin.h>
 
 #endif /* __iamcu__ */
 

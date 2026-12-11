@@ -1,3 +1,26 @@
+2016-08-22  Release Manager
+
+	* GCC 6.2.0 released.
+
+2016-05-08  Rainer Orth  <ro@CeBiTec.Uni-Bielefeld.DE>
+
+	Backport from mainline
+	2016-04-26  Rainer Orth  <ro@CeBiTec.Uni-Bielefeld.DE>
+
+	PR target/60290
+	* Makefile.am (GENERAL_FLAGS): Add -funwind-tables.
+	* Makefile.in: Regenerate.
+
+2016-04-27  Release Manager
+
+	* GCC 6.1.0 released.
+
+2015-11-09  Igor Zamyatin  <igor.zamyatin@intel.com>
+
+	PR target/66326
+	* runtime/config/x86/os-unix-sysdep.c (sysdep_save_fp_ctrl_state):
+	Use fnstcw instead fnstsw.
+
 2015-05-13  Michael Haubenwallner  <michael.haubenwallner@ssi-schaefer.com>
 
 	* Makefile.in: Regenerated with automake-1.11.6.

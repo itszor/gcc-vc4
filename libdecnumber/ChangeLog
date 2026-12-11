@@ -1,3 +1,15 @@
+2016-08-22  Release Manager
+
+	* GCC 6.2.0 released.
+
+2016-04-27  Release Manager
+
+	* GCC 6.1.0 released.
+
+2016-01-04  Jakub Jelinek  <jakub@redhat.com>
+
+	Update copyright years.
+
 2015-06-30  H.J. Lu  <hongjiu.lu@intel.com>
 
 	* configure: Regenerated.
@@ -633,3 +645,9 @@
 	* decNumber.c, decNumber.h, decNumberLocal.h: Likewise.
 	* decDPD.h: Likewise.
 	* decLibrary.c, decRound.c: Likewise.
+
+Copyright (C) 2005-2016 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.

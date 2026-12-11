@@ -1,6 +1,6 @@
 ; Options for the FT32 port of the compiler.
 
-; Copyright (C) 2015 Free Software Foundation, Inc.
+; Copyright (C) 2015-2016 Free Software Foundation, Inc.
 ;
 ; This file is part of GCC.
 ;
@@ -20,8 +20,12 @@
 
 msim
 Target Report Mask(SIM)
-target the software simulator
+target the software simulator.
 
 mlra
 Target Report Var(ft32_lra_flag) Init(0) Save
-Use LRA instead of reload
+Use LRA instead of reload.
+
+mnodiv
+Target Report Mask(NODIV)
+Avoid use of the DIV and MOD instructions
