@@ -118,3 +118,6 @@
        (and (match_code "const_double")
 	    (match_test "real_equal (CONST_DOUBLE_REAL_VALUE (op),
 				     &dconst1)"))))
+
+(define_predicate "call_symbol_operand"
+  (match_code "symbol_ref"))

@@ -1060,11 +1060,14 @@
 (define_expand "call"
   [(call (match_operand 0 "" "") (match_operand 1 "" ""))]
   ""
-  ""
-)
+{
+  rtx addr = XEXP (operands[0], 0);
+  if (!SYMBOL_REF_P (addr))
+    operands[0] = replace_equiv_address (operands[0], force_reg (Pmode, addr));
+})
 
 (define_insn "*vc4_simple_call"
-  [(call (mem (match_operand 0 "immediate_operand" "i"))
+  [(call (mem (match_operand 0 "call_symbol_operand" "s"))
          (match_operand 1 "const_int_operand"))]
   ""
   "bl\t%0"
@@ -1085,12 +1088,15 @@
 	(call (match_operand 1 "" "")
 	      (match_operand 2 "" "")))]
   ""
-  ""
-)
+{
+  rtx addr = XEXP (operands[1], 0);
+  if (!SYMBOL_REF_P (addr))
+    operands[1] = replace_equiv_address (operands[1], force_reg (Pmode, addr));
+})
 
 (define_insn "*vc4_value_call"
   [(set (match_operand 0 "register_operand" "=r")
-	(call (mem (match_operand 1 "immediate_operand" "i"))
+	(call (mem (match_operand 1 "call_symbol_operand" "s"))
 	      (match_operand 2 "const_int_operand")))]
   ""
   "bl\t%1"
